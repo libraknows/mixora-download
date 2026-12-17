@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixora DJ Studio – I-download para sa Android</title>
+<meta name="description" content="Mixora DJ Studio: 2-deck DJ app para sa Android na may AI vocal remover, FX, sampler pads, loops at beat maker. Libreng i-download.">
+<meta property="og:title" content="Mixora DJ Studio">
+<meta property="og:description" content="Your music, your mix, your world. DJ app para sa Android na may AI vocal remover.">
+<meta property="og:image" content="https://libraknows.github.io/mixora-download/assets/mixora-logo.png">
+<meta name="theme-color" content="#07060A">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07060A; --panel: #110E17; --panel2: #17131F; --line: #2A2236;
+    --text: #EDE9F5; --muted: #A39BB8; --blue: #1FB6FF; --purple: #B347FF; --magenta: #FF3DCB;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Space Grotesk', system-ui, sans-serif; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero { padding: 40px 0 28px; text-align: center; }
+  .hero img.logo { width: min(300px, 72vw); height: auto; display: block; margin: 0 auto; }
+  .tagline { margin: 6px 0 0; font-size: 18px; letter-spacing: .06em; color: var(--muted); }
+  h1.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .cta { margin: 26px auto 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px;
+    border-radius: 14px; background: var(--purple); color: #fff; font-size: 18px; font-weight: 700;
+    text-decoration: none; box-shadow: 0 0 28px #B347FF66;
+  }
+  .btn:hover, .btn:focus-visible { background: #C062FF; outline: none; }
+  .btn:focus-visible { box-shadow: 0 0 0 3px var(--text), 0 0 28px #B347FF66; }
+  .meta { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); }
+
+  section { padding: 28px 0; }
+  h2 { font-size: 24px; margin: 0 0 16px; letter-spacing: .02em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+  ol.steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 14px 58px; position: relative; color: var(--muted); line-height: 1.5; }
+  ol.steps li strong { color: var(--text); }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 8px; background: var(--blue); color: var(--bg); font-weight: 700; display: grid; place-items: center; }
+
+  .req { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--line); background: var(--panel2); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 20px; padding: 24px 0 40px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .made { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 14px; margin-bottom: 10px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero img.logo { animation: pop .7s ease-out both; }
+    @keyframes pop { from { transform: scale(.92); opacity: .4; } }
+  }
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <h1 class="sr">Mixora DJ Studio</h1>
+  <img class="logo" src="assets/mixora-logo.png" alt="Mixora DJ Studio logo" width="560" height="560">
+  <p class="tagline">Your music, your mix, your world.</p>
+
+  <div class="cta">
+    <a class="btn" id="dl" href="https://github.com/libraknows/mixora-download/releases/latest/download/Mixora-DJ-Studio.apk">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+      I-download ang APK
+    </a>
+    <div class="meta" id="ver">Pinakabagong version · Android 8.0 pataas</div>
+    <div class="note"><a href="https://github.com/libraknows/mixora-download/releases">Lahat ng version</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="f">
+    <h2 id="f">Mga feature</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="dot" style="background:#1FB6FF"></span>2 deck + mixer</h3><p>Jog wheel, CUE, 4 hot cues, pitch ±8%, 3-band EQ, volume faders at crossfader.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#FF3DCB"></span>AI vocal remover</h3><p>VOX at INSTRUMENTAL sa bawat deck. Gumawa ng acapella o instrumental para sa mashup, offline sa phone mo.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#B347FF"></span>Auto BPM at SYNC</h3><p>Kusang kinikilala ang BPM, may beat grid, at pinagtutugma ang tempo at beat ng dalawang deck.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#2EF2E0"></span>Key lock</h3><p>Bilisan o bagalan ang kanta nang hindi nagbabago ang tono.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#1FB6FF"></span>FX</h3><p>Echo, Reverb, Filter, Flanger, Beat Roll at Brake, para sa Deck A, Deck B o Master.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#FFC93D"></span>Sampler pads</h3><p>16 pads na may airhorn, siren, drums at iba pa. Pwede mong ilagay ang sarili mong sounds.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#B347FF"></span>Loop kit at Studio</h3><p>Mga loop na naka-sync sa BPM, at beat maker na may 16 steps na pwedeng i-load sa deck.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#FF3DCB"></span>Record ang mix</h3><p>I-record ang buong set at i-save bilang M4A o WAV sa Music/Mixora, at i-share agad.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#2EF2E0"></span>Sariling folders lang</h3><p>Ang mga folder lang na pipiliin mo ang binabasa ng app. Hindi nito isa-scan ang buong phone mo.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="i">
+    <h2 id="i">Paano i-install</h2>
+    <ol class="steps">
+      <li><strong>Pindutin ang "I-download ang APK"</strong> sa itaas. Kung magtanong ang browser, piliin ang <strong>I-download pa rin</strong>.</li>
+      <li><strong>Buksan ang na-download na file</strong> (Mixora-DJ-Studio.apk) mula sa notification o sa Downloads.</li>
+      <li>Kapag lumabas ang babala tungkol sa <strong>"unknown apps"</strong>, pindutin ang <strong>Settings</strong> at i-on ang <strong>Allow from this source</strong> para sa browser mo. Normal ito dahil hindi galing sa Play Store ang app.</li>
+      <li>Bumalik at pindutin ang <strong>Install</strong>. Para sa update, i-install lang ang bagong APK sa ibabaw ng luma. Hindi mabubura ang mga setting mo.</li>
+      <li>Sa unang gamit ng <strong>AI vocal remover</strong>, ida-download ng app ang AI model (~166 MB) nang isang beses. Mas mabuti kung naka-Wi-Fi.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="r">
+    <h2 id="r">Kailangan</h2>
+    <div class="req">
+      <span class="chip">Android 8.0 o mas bago</span>
+      <span class="chip">Landscape mode</span>
+      <span class="chip">~400 MB na libreng storage para sa AI</span>
+      <span class="chip">Mas mabilis ang AI sa phone na malakas ang processor</span>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="made">
+    <img src="assets/jrbg-labs-logo.svg" alt="" width="20" height="23">
+    Made by JRBG LABS™
+  </div>
+  <div>
+    Mga credit: AI vocal separation gamit ang HT-Demucs (Meta AI, MIT licence) sa ONNX export ng StemSplit (MIT).
+    Tumatakbo gamit ang ONNX Runtime (Microsoft, MIT licence). Ang lahat ng built-in na sounds, pads at loops ay ginawa sa loob mismo ng app.
+  </div>
+</footer>
+
+<script>
+  // Shows the latest version and file size from GitHub Releases.
+  (function () {
+    var ver = document.getElementById('ver');
+    try {
+      fetch('https://api.github.com/repos/libraknows/mixora-download/releases/latest')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel) return;
+          var apk = (rel.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+          var parts = [];
+          if (rel.tag_name) parts.push(rel.tag_name);
+          if (apk) parts.push((apk.size / 1e6).toFixed(1) + ' MB');
+          if (rel.published_at) parts.push(new Date(rel.published_at).toLocaleDateString('fil-PH', { year: 'numeric', month: 'short', day: 'numeric' }));
+          parts.push('Android 8.0 pataas');
+          ver.textContent = parts.join(' · ');
+          if (apk && apk.browser_download_url) document.getElementById('dl').href = apk.browser_download_url;
+        })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>
