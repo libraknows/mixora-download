@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mixora DJ Studio – I-download para sa Android</title>
-<meta name="description" content="Mixora DJ Studio: 2-deck DJ app para sa Android na may AI vocal remover, FX, sampler pads, loops at beat maker. Libreng i-download.">
+<meta name="description" content="Mixora DJ Studio: all-in-one DJ app para sa Android: 2 deck, AI 4 stems, Auto-DJ, sound pads, MIC, MP3 at MIDI. Libreng i-download.">
 <meta property="og:title" content="Mixora DJ Studio">
-<meta property="og:description" content="Your music, your mix, your world. DJ app para sa Android na may AI vocal remover.">
+<meta property="og:description" content="Your music, your mix, your world. All-in-one DJ app para sa Android.">
 <meta property="og:image" content="https://libraknows.github.io/mixora-download/assets/mixora-logo.png">
 <meta name="theme-color" content="#07060A">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
@@ -55,6 +55,21 @@
   .req { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { border: 1px solid var(--line); background: var(--panel2); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
 
+
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .plan { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .plan.pro { border: 1.5px solid var(--purple); box-shadow: 0 0 30px #B347FF33; background: linear-gradient(160deg, #1B1029, #0E1A2A); }
+  .plan-h { font-weight: 700; font-size: 18px; letter-spacing: .08em; display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .plan-h .price { font-size: 28px; letter-spacing: 0; }
+  .plan-h .once { font-size: 13px; letter-spacing: 0; color: var(--muted); font-weight: 500; }
+  .plan ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); line-height: 1.7; font-size: 14px; }
+  .plan.pro ul li:first-child { color: var(--text); }
+  .btn.small { min-height: 48px; font-size: 16px; margin-top: 16px; background: linear-gradient(90deg, #7C3AED, #B347FF 50%, #1FB6FF); }
+  .how { margin: 12px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .how strong { color: var(--text); }
+  .social { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+  .social a { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 13px; }
+  .social a:hover, .social a:focus-visible { border-color: var(--purple); }
   footer { border-top: 1px solid var(--line); margin-top: 20px; padding: 24px 0 40px; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .made { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 14px; margin-bottom: 10px; }
   @media (prefers-reduced-motion: no-preference) {
@@ -82,15 +97,50 @@
   <section aria-labelledby="f">
     <h2 id="f">Mga feature</h2>
     <div class="grid">
-      <div class="card"><h3><span class="dot" style="background:#1FB6FF"></span>2 deck + mixer</h3><p>Jog wheel, CUE, 4 hot cues, pitch ±8%, 3-band EQ, volume faders at crossfader.</p></div>
-      <div class="card"><h3><span class="dot" style="background:#FF3DCB"></span>AI vocal remover</h3><p>VOX at INSTRUMENTAL sa bawat deck. Gumawa ng acapella o instrumental para sa mashup, offline sa phone mo.</p></div>
-      <div class="card"><h3><span class="dot" style="background:#B347FF"></span>Auto BPM at SYNC</h3><p>Kusang kinikilala ang BPM, may beat grid, at pinagtutugma ang tempo at beat ng dalawang deck.</p></div>
-      <div class="card"><h3><span class="dot" style="background:#2EF2E0"></span>Key lock</h3><p>Bilisan o bagalan ang kanta nang hindi nagbabago ang tono.</p></div>
-      <div class="card"><h3><span class="dot" style="background:#1FB6FF"></span>FX</h3><p>Echo, Reverb, Filter, Flanger, Beat Roll at Brake, para sa Deck A, Deck B o Master.</p></div>
-      <div class="card"><h3><span class="dot" style="background:#FFC93D"></span>Sampler pads</h3><p>16 pads na may airhorn, siren, drums at iba pa. Pwede mong ilagay ang sarili mong sounds.</p></div>
-      <div class="card"><h3><span class="dot" style="background:#B347FF"></span>Loop kit at Studio</h3><p>Mga loop na naka-sync sa BPM, at beat maker na may 16 steps na pwedeng i-load sa deck.</p></div>
-      <div class="card"><h3><span class="dot" style="background:#FF3DCB"></span>Record ang mix</h3><p>I-record ang buong set at i-save bilang M4A o WAV sa Music/Mixora, at i-share agad.</p></div>
-      <div class="card"><h3><span class="dot" style="background:#2EF2E0"></span>Sariling folders lang</h3><p>Ang mga folder lang na pipiliin mo ang binabasa ng app. Hindi nito isa-scan ang buong phone mo.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#1FB6FF"></span>2 deck + mixer</h3><p>Malaking jog wheel na parang plaka, CUE, 4 hot cues, pitch ±8%, 3-band EQ, crossfader. Naka-mirror ang dalawang deck.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#FF3DCB"></span>AI 4 stems</h3><p>VOX, DRUM, BASS at MEL sa bawat deck. Gumawa ng acapella, instrumental o mashup, offline sa phone mo.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#B347FF"></span>Auto BPM, SYNC at Key</h3><p>Kusang BPM, beat grid editor, Camelot key, KEY SHIFT at key matching.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#2EF2E0"></span>Auto-DJ at playlists</h3><p>Queue, history, playlists, at suggestions ng kantang bagay ihalo. Kusang naghahalo ang Auto-DJ.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#1FB6FF"></span>FX</h3><p>Echo, Reverb, Filter, Flanger, Phaser, Crush, Gate, Beat Roll at Brake.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#FFC93D"></span>Sound pads</h3><p>5 bank: MAIN + EDM, Budots, Hip-hop at Party. May quantize, hold, at sariling DJ drop gamit ang mic.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#B347FF"></span>MIC / MC mode</h3><p>Mag-host gamit ang mic na may talkover. May split cue sa headphones at vinyl scratch mode.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#FF3DCB"></span>REC + MP3</h3><p>I-record ang buong set bilang M4A, WAV o MP3, at i-share agad.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#2EF2E0"></span>MIDI controller</h3><p>Ikabit ang DJ controller sa USB at i-map ang buttons, knobs at jog gamit ang MIDI LEARN.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#FFC93D"></span>Party lights</h3><p>Flashlight at neon glow na sumasabay sa beat.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#1FB6FF"></span>English at Tagalog</h3><p>Piliin ang wika ng app sa unang bukas o sa Settings.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#B347FF"></span>Sariling folders lang</h3><p>Ang mga folder lang na pipiliin mo ang binabasa ng app. Hindi nito isa-scan ang buong phone mo.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="p">
+    <h2 id="p">Libre o PRO</h2>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-h">LIBRE</div>
+        <ul>
+          <li>2 deck, mixer, EQ, SYNC, key lock</li>
+          <li>Loops, hot cues, library, playlists at queue</li>
+          <li>Built-in na sound pads</li>
+          <li>AI stems: 3 kanta bawat araw</li>
+          <li>MIC, split cue, vinyl scratch, party lights</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <div class="plan-h">PRO <span class="price">₱299</span> <span class="once">isang bayad lang, habang-buhay</span></div>
+        <ul>
+          <li>Lahat ng nasa LIBRE, plus:</li>
+          <li>FX, REC + MP3, Studio beat maker at LOOP kit</li>
+          <li>Auto-DJ, KEY SHIFT at key matching</li>
+          <li>4 PRO sound packs at sariling pad sounds / DJ drop</li>
+          <li>MIDI controller</li>
+          <li>Walang limit na AI stems</li>
+        </ul>
+        <a class="btn small" href="https://www.facebook.com/share/1BEvK3mmsy/" target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.4 3.7 7.1V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.1 10-9.2S17.5 2 12 2zm1 12.4-2.5-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.5 5.8z"/></svg>
+          Bumili sa Facebook page
+        </a>
+        <p class="how">Sa app: <strong>MENU → MIXORA PRO</strong>. I-scan ang GCash QR, tapos i-message sa page ang device code at screenshot ng resibo. Ipapadala namin ang activation link.</p>
+      </div>
     </div>
   </section>
 
@@ -101,7 +151,7 @@
       <li><strong>Buksan ang na-download na file</strong> (Mixora-DJ-Studio.apk) mula sa notification o sa Downloads.</li>
       <li>Kapag lumabas ang babala tungkol sa <strong>"unknown apps"</strong>, pindutin ang <strong>Settings</strong> at i-on ang <strong>Allow from this source</strong> para sa browser mo. Normal ito dahil hindi galing sa Play Store ang app.</li>
       <li>Bumalik at pindutin ang <strong>Install</strong>. Para sa update, i-install lang ang bagong APK sa ibabaw ng luma. Hindi mabubura ang mga setting mo.</li>
-      <li>Sa unang gamit ng <strong>AI vocal remover</strong>, ida-download ng app ang AI model (~166 MB) nang isang beses. Mas mabuti kung naka-Wi-Fi.</li>
+      <li>Sa unang gamit ng <strong>AI stems</strong>, ida-download ng app ang AI model (~166 MB) nang isang beses. Mas mabuti kung naka-Wi-Fi.</li>
     </ol>
   </section>
 
@@ -121,9 +171,13 @@
     <img src="assets/jrbg-labs-logo.svg" alt="" width="20" height="23">
     Made by JRBG LABS™
   </div>
+  <div class="social">
+    <a href="https://www.facebook.com/share/1BEvK3mmsy/" target="_blank" rel="noopener">Facebook: Mixora DJ Studio</a>
+    <a href="https://www.tiktok.com/@libraknows" target="_blank" rel="noopener">TikTok: @libraknows</a>
+  </div>
   <div>
     Mga credit: AI vocal separation gamit ang HT-Demucs (Meta AI, MIT licence) sa ONNX export ng StemSplit (MIT).
-    Tumatakbo gamit ang ONNX Runtime (Microsoft, MIT licence). Ang lahat ng built-in na sounds, pads at loops ay ginawa sa loob mismo ng app.
+    Tumatakbo gamit ang ONNX Runtime (Microsoft, MIT licence). MP3 gamit ang LAME (LGPL). Ang lahat ng built-in na sounds, sound packs at loops ay ginawa sa loob mismo ng app.
   </div>
 </footer>
 
