@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>I-activate ang Mixora PRO</title>
+<meta name="theme-color" content="#07060A">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<style>
+  :root { --bg:#07060A; --panel:#110E17; --line:#2A2236; --text:#EDE9F5; --muted:#A39BB8; --blue:#1FB6FF; --purple:#B347FF; --cyan:#2EF2E0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 32px 20px 48px; text-align: center; }
+  img { width: 72px; height: 72px; }
+  h1 { font-size: 24px; margin: 12px 0 4px; }
+  p { color: var(--muted); line-height: 1.5; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 20px; text-align: left; }
+  .key { font-family: ui-monospace, monospace; font-size: 13px; word-break: break-all; background: #000; border: 1px solid var(--line); border-radius: 10px; padding: 12px; color: var(--cyan); }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 12px; border-radius: 14px; border: 0; font: inherit; font-size: 17px; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .primary { background: var(--purple); color: #fff; }
+  .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  ol { color: var(--muted); padding-left: 20px; line-height: 1.6; margin: 8px 0 0; }
+  .err { color: #FF8A8A; }
+  footer { margin-top: 28px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <img src="assets/icon-192.png" alt="">
+  <h1>Mixora PRO</h1>
+  <p id="lead">Salamat sa pagbili! I-tap ang button para ma-activate ang PRO sa phone mo.</p>
+
+  <div id="ok">
+    <a id="open" class="btn primary" href="#">Buksan sa Mixora at i-activate</a>
+    <div class="card">
+      <strong>Kung hindi bumukas ang app:</strong>
+      <ol>
+        <li>Kopyahin ang license key sa ibaba.</li>
+        <li>Sa Mixora, pindutin ang <b>MENU → MIXORA PRO</b>.</li>
+        <li>Pindutin ang <b>I-paste</b>, tapos <b>I-ACTIVATE ANG PRO</b>.</li>
+      </ol>
+      <div class="key" id="key" style="margin-top:12px"></div>
+      <button class="btn ghost" id="copy" type="button">Kopyahin ang key</button>
+    </div>
+    <p style="font-size:13px">Gumagana lang ang key na ito sa phone na may device code na ipinadala mo.</p>
+  </div>
+
+  <p id="none" class="err" hidden>Walang license key sa link na ito. Buksan ang buong link na ipinadala sa iyo.</p>
+
+  <footer>Mixora DJ Studio · Made by JRBG LABS™</footer>
+</main>
+<script>
+  const key = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+  if (!/^[A-Za-z0-9_-]{40,}$/.test(key)) {
+    document.getElementById('ok').hidden = true;
+    document.getElementById('none').hidden = false;
+    document.getElementById('lead').hidden = true;
+  } else {
+    document.getElementById('key').textContent = key;
+    document.getElementById('open').href =
+      'intent://activate?key=' + encodeURIComponent(key) +
+      '#Intent;scheme=mixora;package=com.jrbglabs.mixora;end';
+    const btn = document.getElementById('copy');
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(key); }
+      catch (e) {
+        const r = document.createRange(); r.selectNodeContents(document.getElementById('key'));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy');
+      }
+      btn.textContent = 'Nakopya ✓';
+    });
+  }
+</script>
+</body>
+</html>
